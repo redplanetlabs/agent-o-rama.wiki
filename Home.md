@@ -7,7 +7,7 @@ Agent-o-rama is a library for building scalable and stateful AI agents in Java o
 - **[Client API](Agent-client-API)** - How to invoke and interact with agents from your applications
 - **[Tools](Tools)** - Creating tools agents for AI model function calling
 - **[Streaming](Streaming)** - How to create and consume streams from agents
-- **[Human-in-the-loop](Human-in-the-loop)** - Human-in-the-loop patterns for agent interactions
+- **[Human-in-the-loop](Human‐in‐the‐loop)** - Human-in-the-loop patterns for agent interactions
 
 ## Resources
 
