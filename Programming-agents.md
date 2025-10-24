@@ -5,17 +5,16 @@ This page explains how to code agents with Agent-o-rama. All examples are shown 
 ## Table of Contents
 
 1. [Basic Concepts](#basic-concepts)
-2. [Nodes, Emits, and Results](#nodes-emits-and-results)
-3. [Routing in Agent Graphs](#routing-in-agent-graphs)
-4. [Aggregation Subgraphs](#aggregation-subgraphs)
-5. [Metadata](#metadata)
-6. [Agent Objects](#agent-objects)
-7. [Stores](#stores)
-8. [Subagents and Recursion](#subagents-and-recursion)
-9. [Human Input](#human-input)
-10. [Streaming Data](#streaming-data)
-11. [Deploying Modules](#deploying-modules)
-12. [Updating Modules](#updating-modules)
+2. [Routing in Agent Graphs](#routing-in-agent-graphs)
+3. [Aggregation Subgraphs](#aggregation-subgraphs)
+4. [Metadata](#metadata)
+5. [Agent Objects](#agent-objects)
+6. [Stores](#stores)
+7. [Subagents and Recursion](#subagents-and-recursion)
+8. [Human Input](#human-input)
+9. [Streaming Data](#streaming-data)
+10. [Deploying Modules](#deploying-modules)
+11. [Updating Modules](#updating-modules)
 
 ## Basic Concepts
 
