@@ -11,10 +11,9 @@ This page explains how to code agents with Agent-o-rama. All examples are shown 
 5. [Agent Objects](#agent-objects)
 6. [Stores](#stores)
 7. [Subagents and Recursion](#subagents-and-recursion)
-8. [Human Input](#human-input)
-9. [Streaming Data](#streaming-data)
-10. [Deploying Modules](#deploying-modules)
-11. [Updating Modules](#updating-modules)
+8. [Streaming Data](#streaming-data)
+9. [Deploying Modules](#deploying-modules)
+10. [Updating Modules](#updating-modules)
 
 ## Basic Concepts
 
