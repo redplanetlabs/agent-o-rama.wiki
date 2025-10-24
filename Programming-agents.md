@@ -13,6 +13,7 @@ This page explains how to code agents with Agent-o-rama. All examples are shown 
 7. [Subagents and Recursion](#subagents-and-recursion)
 8. [Deploying Modules](#deploying-modules)
 9. [Updating Modules](#updating-modules)
+19. [Learn next](#learn-next)
 
 ## Basic Concepts
 
