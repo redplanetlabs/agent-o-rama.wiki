@@ -1341,6 +1341,6 @@ The docs on scaling are [here](https://redplanetlabs.com/docs/~/operating-rama.h
 ## Learn next
 
 - [Agent clients](Agent-client-API)
-- [Human-in-the-loop](Human-in-the-loop)
+- [Human-in-the-loop](Human‐in‐the‐loop)
 - [Streaming](Streaming)
 - [Tools agent](Tools)
