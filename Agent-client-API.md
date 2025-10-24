@@ -467,4 +467,4 @@ For real-time feedback as agents process data, use streaming. See the [Streaming
 
 ### Human Input
 
-For human-in-the-loop patterns, agents can request human input during execution. See the [Human-in-the-loop documentation](Human-in-the-loop) for details.
+For human-in-the-loop patterns, agents can request human input during execution. See the [Human-in-the-loop documentation](Human in the loop) for details.
