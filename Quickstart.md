@@ -96,7 +96,7 @@ Download the latest Agent-o-rama release from [https://github.com/redplanetlabs/
 Launch the Agent-o-rama frontend:
 
 ```bash
-./aor --rama /path/to/rama-1.2.0
+./aor --rama /path/to/rama
 ```
 
 The UI will be available at [http://localhost:1974](http://localhost:1974).
