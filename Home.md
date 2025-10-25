@@ -3,7 +3,7 @@ Agent-o-rama is a library for building scalable and stateful AI agents in Java o
 ## Documentation
 
 - **[Quickstart](Quickstart)** - Get up and running in minutes with an agent with an agent running locally or on a Rama cluster
-- **[Programming Agents Guide](Programming-agents)** - Comprehensive guide to programming agents
+- **[Programming Agents Guide](Programming-agents)** - Comprehensive guide to programming and deploying agents
 - **[Client API](Agent-client-API)** - How to invoke and interact with agents from your applications
 - **[Tools](Tools)** - Creating tools agents for AI model function calling
 - **[Streaming](Streaming)** - How to create and consume streams from agents
