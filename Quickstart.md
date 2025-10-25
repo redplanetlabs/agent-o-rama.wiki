@@ -34,7 +34,7 @@ For both, the example will run an IPC cluster, launch the UI at `http://localhos
 2. **Build and run the example:**
    ```bash
    cd examples/java
-   mvn clean compile exec:java -Dexec.mainClass="com.rpl.agent.react.ReActExample"
+   ./run-example com.rpl.agent.react.ReActExample
    ```
 
 
