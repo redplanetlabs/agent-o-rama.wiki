@@ -257,4 +257,4 @@ public class BatchClient {
 
 The Agent-o-rama web UI provides a visual interface for viewing and responding to human input requests. In an agent invoke trace, nodes with pending human input have a human icon on them, and clicking on the node will show the request below with an input box to provide a response.
 
-TODO: image
+![Human-in-the-loop](images/human-input.png)
