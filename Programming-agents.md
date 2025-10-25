@@ -8,12 +8,13 @@ This page explains how to code agents with Agent-o-rama. All examples are shown 
 2. [Routing in Agent Graphs](#routing-in-agent-graphs)
 3. [Aggregation Subgraphs](#aggregation-subgraphs)
 4. [Metadata](#metadata)
-5. [Agent Objects](#agent-objects)
-6. [Stores](#stores)
-7. [Subagents and Recursion](#subagents-and-recursion)
-8. [Deploying Modules](#deploying-modules)
-9. [Updating Modules](#updating-modules)
-19. [Learn next](#learn-next)
+5. [Fault-tolerance and retries](#fault-tolerance-and-retries)
+6. [Agent Objects](#agent-objects)
+7. [Stores](#stores)
+8. [Subagents and Recursion](#subagents-and-recursion)
+9. [Deploying Modules](#deploying-modules)
+10. [Updating Modules](#updating-modules)
+11. [Learn next](#learn-next)
 
 ## Basic Concepts
 
@@ -607,6 +608,10 @@ public class MetadataAgentModule extends AgentModule {
 
            (aor/result! agent-node (str "Processed for " user-id)))))))
 ```
+
+## Fault-tolerance and retries
+
+Agent-o-rama has built-in fault-tolerance for agents. If a node fails, like due to an exception making an API call or a hardware failure on a cluster node, it will retry. By default, an agent can have at most two retries, and this is configurable in the web UI in the config page for the agent on the `max.retries` config.
 
 ## Agent Objects
 
