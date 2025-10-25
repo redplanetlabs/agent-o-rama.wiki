@@ -108,7 +108,7 @@ Build an uberjar witn your module code. To do so for the examples:
 ```bash
 # For Java projects  
 cd examples/java
-mvn clean package
+mvn clean package -Dmaven.test.skip=true
 
 # For Clojure projects
 cd examples/clj
