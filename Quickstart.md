@@ -21,7 +21,7 @@ For both, the example will run an IPC cluster, launch the UI at `http://localhos
 
 - Maven installed
 - OpenAI API key
-- [Tavily](https://www.tavily.com/) API key (for web search, the free tier is sufficient)
+- [Tavily](https://www.tavily.com/) API key (the free tier is sufficient)
 
 #### Running the Example
 
@@ -44,7 +44,7 @@ For both, the example will run an IPC cluster, launch the UI at `http://localhos
 
 - [Leiningen](https://leiningen.org/) installed
 - OpenAI API key
-- [Tavily](https://www.tavily.com/) API key (for web search, the free tier is sufficient)
+- [Tavily](https://www.tavily.com/) API key (the free tier is sufficient)
 
 #### Running the Example
 
