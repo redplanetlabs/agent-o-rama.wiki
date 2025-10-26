@@ -1173,7 +1173,7 @@ Once you've defined your agents, you need to deploy them to a Rama cluster. Agen
 
 ### Local Development
 
-For local development and testing, you can use `InProcessCluster` which runs everything in a single JVM process. This is perfect for development and doesn't require any cluster setup.
+For local development and testing, you can use `InProcessCluster` (IPC) which runs everything in a single JVM process. This is perfect for development and doesn't require any cluster setup. You can also start the full UI with IPC, which by default will launch at `http://localhost:1974`. When the UI is launched this way, it stays running until you press Enter in the terminal, letting you manually invoke agents, inspect traces, and explore datasets and experiments before shutting it down.
 
 #### Java API
 
@@ -1183,18 +1183,20 @@ import com.rpl.rama.test.*;
 public class Main {
   public static void main(String[] args) throws Exception {
     try (InProcessCluster ipc = InProcessCluster.create()) {
-      // Launch your module
-      MyAgentModule module = new MyAgentModule();
-      ipc.launchModule(module, new LaunchConfig(4, 2));
+      try(AutoCloseable ui = UI.start(ipc)) {
+        // Launch your module
+        MyAgentModule module = new MyAgentModule();
+        ipc.launchModule(module, new LaunchConfig(4, 2));
 
-      // Get agent manager and interact with agents
-      String moduleName = module.getModuleName();
-      AgentManager manager = AgentManager.create(ipc, moduleName);
-      AgentClient agent = manager.getAgentClient("MyAgent");
+        // Get agent manager and interact with agents
+        String moduleName = module.getModuleName();
+        AgentManager manager = AgentManager.create(ipc, moduleName);
+        AgentClient agent = manager.getAgentClient("MyAgent");
 
-      // Invoke the agent
-      Object result = agent.invoke("input data");
-      System.out.println("Result: " + result);
+        // Invoke the agent
+        Object result = agent.invoke("input data");
+        System.out.println("Result: " + result);
+      }
     }
   }
 }
@@ -1205,7 +1207,8 @@ public class Main {
 ```clojure
 (require '[com.rpl.rama.test :as rtest])
 
-(with-open [ipc (rtest/create-ipc)]
+(with-open [ipc (rtest/create-ipc)
+            ui (aor/start-ui ipc)]
   ;; Launch your module
   (rtest/launch-module! ipc MyAgentModule {:tasks 4 :threads 2})
 
@@ -1218,6 +1221,11 @@ public class Main {
     (let [result (aor/agent-invoke agent "input data")]
       (println "Result:" result))))
 ```
+
+### Testing with remote datasets
+
+When developing a new version of an agent, you may want to test it locally against real data before deploying it to an actual cluster. Agent-o-rama supports this by letting you create "remote datasets" in IPC and then running experiments against that. See [this section](Datasets,-evaluators,-and-experiments#remote-datasets) for the details.
+
 
 ### Deploying to a Cluster
 

@@ -15,6 +15,7 @@ This page explodes Agent-o-rama's features for evaluating agent performance syst
 
 ## Table of Contents
 - [Datasets](#datasets)
+- [Remote datasets](#remote-datasets)
 - [Evaluators](#evaluators)
 - [Experiments](#experiments)
 
@@ -182,6 +183,20 @@ You can also snapshot datasets programmatically ([Javadoc](https://redplanetlabs
 
 You can edit example inputs/outputs/tags at any time either via the UI or programmatically, and the UI allows you to search for examples by a matching string.
 
+
+## Remote datasets
+
+When creating a dataset, there's an option to create a remote dataset:
+
+![Remote Datasets](images/remote-dataset.png)
+
+A remote dataset can be on a different module in the same cluster, or it can be on a module in a different cluster. When you provide the location in this form, it creates a local proxy for that dataset which you can use to run experiments against its examples.
+
+Note that creating a remote dataset on a different cluster requires that cluster to be using the same version of Rama.
+
+When creating an experiment on a remote dataset, there's also an option when selecting evaluators to select remote evaluators. This uses the evaluator definitions from that remote module locally. This requires that you have the same evaluator builders defined locally. Using remote evaluators saves a step during testing of having to create those evaluators in your local environment before running the experiment.
+
+The primary use case for remote datasets are to test agents or new versions of agents in [IPC](Programming-agents#local-development) before deploying to a production cluster.
 
 ## Evaluators
 
