@@ -8,7 +8,6 @@ This system is useful for everything from running evaluators on production runs 
 - [Rules and Actions](#rules-and-actions)
 - [Built-in Actions](#built-in-actions)
 - [Custom Actions](#custom-actions)
-- [Rule Filters](#rule-filters)
 - [Action Logs](#action-logs)
 - [Time-Series Telemetry](#time-series-telemetry)
 
