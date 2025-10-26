@@ -160,7 +160,7 @@ UUID exampleId = manager.addDatasetExample(datasetId,
 
 #### 5. Add a filtered sample from production runs with an online action
 
-You can automatically collect examples from production agent runs using [actions](Actions-and-telemetry). Actions are rules that run automatically when certain conditions are met during agent execution. You could use actions to:
+You can automatically collect examples from production agent runs using [actions](Actions,-rules,-and-telemetry). Actions are rules that run automatically when certain conditions are met during agent execution. You could use actions to:
 
 **Example Use Cases:**
 - Collect successful customer support interactions
@@ -200,7 +200,7 @@ The primary use case for remote datasets are to test agents or new versions of a
 
 ## Evaluators
 
-Evaluators are arbitrary functions that measure agent performance by analyzing outputs and producing scores. They're the core of systematic agent evaluation. They're used for both offline experiments against datasets and for [online evaluation](Actions-and-telemetry) of production runs. They can be anything from a simple custom Java function checking for a regular expression match to an LLM judge prompted to provide a score for helpfulness.
+Evaluators are arbitrary functions that measure agent performance by analyzing outputs and producing scores. They're the core of systematic agent evaluation. They're used for both offline experiments against datasets and for [online evaluation](Actions,-rules,-and-telemetry) of production runs. They can be anything from a simple custom Java function checking for a regular expression match to an LLM judge prompted to provide a score for helpfulness.
 
 Evaluators are created through a two-step process:
 
