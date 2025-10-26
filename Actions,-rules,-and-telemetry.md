@@ -1,4 +1,4 @@
-# Actions, Rules, and Time-Series Telemetry
+# Actions, Rules, and Telemetry
 
 Agent-o-rama's actions and rules system enables you to set up automatic actions that run on production agent or node executions. You define filtering criteria to select which runs should trigger actions, and the system automatically executes those actions asynchronously.
 
