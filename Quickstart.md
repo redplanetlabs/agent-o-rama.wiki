@@ -119,7 +119,7 @@ Deploy the module to your local Rama cluster using the Rama CLI:
 
 ```bash
 # Navigate to your Rama installation
-cd /path/to/rama-1.2.0
+cd /path/to/rama-root
 
 # Deploy the module (Java uberjar)
 ./rama deploy \
