@@ -21,7 +21,7 @@ Rules can be configured to run an action against either the entire agent executi
 
 Rules are created on the "Rules/Actions" page for an agent. The form to create a rule looks like this:
 
-![Create rule](create-rule.png)
+![Create rule](images/create-rule.png)
 
 The initial fields in the form are:
 
@@ -34,7 +34,7 @@ The initial fields in the form are:
 
 The last section is to specify filters for the rule, which is optional. If you don't specify any filters, it will match all runs for the preceding criteria. Filters are able to be based on the input/output of the run, the stats on the run (e.g. latency, token counts), the results of other rules doing online evaluation, and more. Filters can be composed with "and", "not", and "or" to specify even more fine-grained behavior. For example, here are filters set up to only match runs with a latency more than 5s and with a feedback score filter from another rule (zoomed out so you can see most of the form):
 
-![Create rule](filters-example.png)
+![Create rule](images/filters-example.png)
 
 
 
@@ -48,7 +48,7 @@ The `aor/eval` action runs an evaluator on an agent or node execution and attach
 
 The `aor/add-to-dataset` action automatically adds agent or node runs to a dataset. This is particularly useful for building training datasets from production usage, collecting edge cases that surfaced in real deployments, or systematically gathering examples for future experimentation.
 
-![Add to Dataset Action Builder](add-to-dataset-action.png)
+![Add to Dataset Action Builder](images/add-to-dataset-action.png)
 
 The action requires specifying which dataset to add to as well as [JSON path templates](Datasets,-evaluators,-and-experiments#experiments) for the input and output for the new example. The JSON path templates allow the input/output from the run to be transformed to the shape desired for the dataset.
 
@@ -64,7 +64,7 @@ If you set the JSON path template for the input to `$[0]`, then the example's in
 
 The `aor/webhook` action posts a JSON payload to an external URL, enabling integration with things like monitoring systems and alerting platforms.
 
-![Webhook Action Builder](webhook-action.png)
+![Webhook Action Builder](images/webhook-action.png)
 
 You configure the URL, timeout, HTTP headers, and the payload template. The template can include placeholders that get replaced with the actual input, output, and comprehensive run information including timing, feedback, and operation details.
 
@@ -133,11 +133,11 @@ Every action execution is logged with detailed information about what happened. 
 
 Action logs are accessible from the list of rules for the agent:
 
-![Rules list](rules-list.png)
+![Rules list](images/rules-list.png)
 
 Clicking on "View" in the "Action Log" column goes to this page:
 
-![Action](action-log.png)
+![Action](images/action-log.png)
 
 From here you can navigate to the trace of the agent run associated with each log and see detailed information about the action's execution.
 
