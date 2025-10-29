@@ -166,4 +166,4 @@ At most five metadata values are tracked per bucket, so metadata telemetry works
 
 When rules run evaluators on agent executions, the resulting feedback scores automatically become additional telemetry metrics at the bottom of the analytics page. Each evaluator rule produces time-series data for every score it generates, enabling continuous monitoring of quality metrics alongside operational metrics.
 
-![Evaluator telemetry][images/telemetry-eval.png]
+![Evaluator telemetry](images/telemetry-eval.png)
