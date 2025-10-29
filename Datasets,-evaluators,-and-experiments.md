@@ -475,6 +475,8 @@ You can select to run the experiment against a particular snapshot, against all 
 
 Next, you set up the targets of the experiment. For a regular experiment, there's only one target, and for a comparative experiment you can have any number of targets. Each target is either an agent or a particular node within an agent. For each target you can optionally provide [metadata](Programming-agents#metadata) for its execution, and then you must provide **input mappings**. Input mappings specify how to translate an example's input, which is one object, into arguments to the agent/node, which is a list of parameters.
 
+### JSON Path Templates
+
 Input mappings are specified with "JSON Path templates". JSON path templates are not a standard like JSON paths, but are an Agent-o-rama specific way to provide a flexible way to specify input mappings. A JSON path template simply specifies each argument as normal JSON, but any nested JSON paths are substituted with the result of running that path on the example input. For example, suppose the example input is:
 
 ```
