@@ -473,26 +473,26 @@ Experiments evaluate performance by running agents or individual nodes against d
 
 You can select to run the experiment against a particular snapshot, against all examples in the dataset, against a particular tag, or against the specific examples that were selected before clicking on "Run New Experiment".
 
-Next, you set up the targets of the experiment. For a regular experiment, there's only one target, and for a comparative experiment you can have any number of targets. Each target is either an agent or a particular node within an agent. For each target you can optionally provide [metadata](Programming-agents#metadata) for its execution, and then you must provide **input mappings**. Input mappings specify how to translate an example's input, which is one object, into arguments to the agent/node, which is a list of parameters.
+Next, you set up the targets of the experiment. For a regular experiment, there's only one target, and for a comparative experiment you can have any number of targets. Each target is either an agent or a particular node within an agent. For each target you can optionally provide [metadata](Programming-agents#metadata) for its execution, and then you must provide templates for the input arguments. Input argument templates specify how to translate an example's input, which is one object, into arguments to the agent/node, which is a list of parameters.
 
 ### JSON Path Templates
 
-Input mappings are specified with "JSON Path templates". JSON path templates are not a standard like JSON paths, but are an Agent-o-rama specific way to provide a flexible way to specify input mappings. A JSON path template simply specifies each argument as normal JSON, but any nested JSON paths are substituted with the result of running that path on the example input. For example, suppose the example input is:
+Input arguments are specified with "JSON Path templates". JSON path templates are not a standard like JSON paths, but are an Agent-o-rama specific way to provide a flexible way to specify input arguments. A JSON path template simply specifies each argument as normal JSON, but any nested JSON paths are substituted with the result of running that path on the example input. For example, suppose the example input is:
 
 ```
 {"name": "Jack Benny",
  "age": 39}
 ```
 
-Now suppose the agent takes in three arguments. This means you need to provide three input mappings. Suppose you set the input mappings like so:
+Now suppose the agent takes in three arguments. Suppose you set the input arguments like so:
 
 ```
-Input mapping 1: $.name
-Input mapping 2: {"model": "openai"}
-Input mapping 3: {"user-age": "$.age", "foo": "$$"}
+Input arg 1: $.name
+Input arg 2: {"model": "openai"}
+Input arg 3: {"user-age": "$.age", "foo": "$$"}
 ```
 
-The agent will run with the arguments `("Jack Benny", {"model": "openai"}, {"user-age": 39, "foo": "$"})`. Note that it's not running with JSON strings, but with those objects. The last mapping also demonstrates how escape a literal "$" without it being interpreted as a JSON path with "$$".
+The agent will run with the arguments `("Jack Benny", {"model": "openai"}, {"user-age": 39, "foo": "$"})`. Note that it's not running with JSON strings, but with those objects. The last arg also demonstrates how escape a literal "$" without it being interpreted as a JSON path with "$$".
 
 Next, you select any number of evaluators to use. Regular experiments can only use **regular** or **summary** evaluators, while comparative experiments can only use **comparative** evaluators.
 
