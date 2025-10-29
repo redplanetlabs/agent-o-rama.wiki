@@ -374,4 +374,6 @@ This metric tells you how quickly the underlying LLM starts generating responses
 
 Streaming metrics are available in the Agent-o-rama web UI on the analytics section for the agent. Here's an example of what it looks like:
 
-TODO
+![Streaming telemetry](images/telemetry3.png)
+
+You can see how long until the agent produces the first token for any node, and you can see how long individual model calls take to produce their first token.

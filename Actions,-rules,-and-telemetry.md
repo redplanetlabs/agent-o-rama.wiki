@@ -148,14 +148,22 @@ When actions fail, the error information is captured in the log, making it easy 
 
 The analytics page for an agent shows time-series telemetry from all agent and node executions, aggregating a wide variety metrics at multiple granularities. Agent-level metrics include success rates, end-to-end latency, token counts, and time-to-first-token for streaming responses. Model-level metrics track call counts, success rates, and latencies for LLM interactions. Store and database operations are tracked with read and write latencies,
 
-![Metrics dashboards](TODO)
+![Metrics dashboards 1](images/telemetry1.png)
+![Metrics dashboards 2](images/telemetry2.png)
+![Metrics dashboards 3](images/telemetry3.png)
 
-You can change the granularity and time window viewed for all charts. Additionally, you can split all charts by any [metadata](Programming-agents#metadata) key used across all agent invocations. Besides being a parameter for agent execution, metadata also is used for analytics to provide further capabilities. Agent-o-rama automatically aggregates per metadata value as well as for the time bucket as a whole.
+You can change the granularity and time window viewed for all charts. Additionally, you can split all charts by any [metadata](Programming-agents#metadata) key used across all agent invocations:
 
-For example, one of your metadata keys may be "model", and the value would be the LLM to use during execution. You would then be able to see how the choice of model changes agent latency, token counts, or any other metric.
+![Metrics dashboards 1](images/telemetry-metadata.png)
+
+In this case, one of the metadata keys is "model", and there are twice as many invokes with "openai" as the other models. You're able to see how the choice of model changes agent latency, token counts, or any other metric.
+
+Besides being a parameter for agent execution, metadata also is used for analytics to provide further capabilities. Agent-o-rama automatically aggregates per metadata value as well as for the time bucket as a whole.
 
 At most five metadata values are tracked per bucket, so metadata telemetry works best for low-cardinality metadata keys.
 
 ### Evaluator Telemetry
 
 When rules run evaluators on agent executions, the resulting feedback scores automatically become additional telemetry metrics at the bottom of the analytics page. Each evaluator rule produces time-series data for every score it generates, enabling continuous monitoring of quality metrics alongside operational metrics.
+
+![Evaluator telemetry][images/telemetry-eval.png]
