@@ -141,16 +141,16 @@ public class RouterAgentModule extends AgentModule {
        "handle-urgent"
        "finalize"
        (fn [agent-node message]
-         (aor/emit! agent-node "finalize" {:priority "HIGH" :message (subs message 7)})))
+         (aor/emit! agent-node "finalize" {"priority" "HIGH" "message" (subs message 7)})))
       (aor/node
        "handle-default"
        "finalize"
        (fn [agent-node message]
-         (aor/emit! agent-node "finalize" {:priority "NORMAL" :message message})))
+         (aor/emit! agent-node "finalize" {"priority" "NORMAL" "message" message})))
       (aor/node
        "finalize"
        nil
-       (fn [agent-node {:keys [priority message]}]
+       (fn [agent-node {:strs [priority message]}]
          (aor/result! agent-node (format "[%s] %s" priority message))))))
 ```
 
@@ -446,7 +446,7 @@ public class MultiAggAgentModule extends AgentModule {
       (aor/agg-start-node
        "distribute-data"
        ["process-numbers" "process-text"]
-       (fn [agent-node {:keys [numbers text]}]
+       (fn [agent-node {:strs [numbers text]}]
          (doseq [num numbers] (aor/emit! agent-node "process-numbers" num))
          (doseq [txt text] (aor/emit! agent-node "process-text" txt))))
       (aor/node
@@ -463,9 +463,9 @@ public class MultiAggAgentModule extends AgentModule {
        "combine-results"
        nil
        (aor/multi-agg
-        (init [] {:number-sum 0 :text ""})
-        (on "number" [state num] (update state :number-sum + num))
-        (on "text" [state txt] (update state :text str txt " ")))
+        (init [] {"number-sum" 0 "text" ""})
+        (on "number" [state num] (update state "number-sum" + num))
+        (on "text" [state txt] (update state "text" str txt " ")))
        (fn [agent-node state _]
          (aor/result! agent-node state)))))
 ```
@@ -875,10 +875,10 @@ public class DocumentStoreModule extends AgentModule {
       (aor/node
        "update-profile"
        "read-profile"
-       (fn [agent-node {:keys [user-id updates]}]
+       (fn [agent-node {:strs [user-id updates]}]
          (let [store (aor/get-store agent-node "$$user-profiles")]
-           (when (:name updates) (store/put-document-field! store user-id "name" (:name updates)))
-           (when (:age updates) (store/put-document-field! store user-id "age" (:age updates)))
+           (when (contains? updates "name") (store/put-document-field! store user-id "name" (get updates "name")))
+           (when (contains? updates "age") (store/put-document-field! store user-id "age" (get updates "age")))
            (aor/emit! agent-node "read-profile" user-id))))
       (aor/node
        "read-profile"
@@ -966,7 +966,7 @@ public class PStateStoreModule extends AgentModule {
       (aor/node
        "update-user"
        "read-user"
-       (fn [agent-node {:keys [user-id age memory]}]
+       (fn [agent-node {:strs [user-id age memory]}]
          (let [store (aor/get-store agent-node "$$user-data")]
            ;; Update age if provided
            (when age
