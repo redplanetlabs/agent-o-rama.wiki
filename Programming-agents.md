@@ -1167,6 +1167,10 @@ public class MirrorModule extends AgentModule {
           (aor/result! agent-node (str "Mirror says: " greeting)))))))
 ```
 
+## Serialization
+
+Agent-o-rama needs to know how to serialize any objects sent to agents as arguments, used as results, or passed between agents in emits. Most commonly used types are already supported, and it's easy to add serializers for your own types. See Rama's serialization documentation [for Java](https://redplanetlabs.com/docs/~/serialization.html) and [for Clojure](https://redplanetlabs.com/docs/~/clj-serialization.html) to learn how.
+
 ## Deploying Modules
 
 Once you've defined your agents, you need to deploy them to a Rama cluster. Agent-o-rama modules are Rama modules, so they follow the standard Rama deployment process. For deploying a Rama cluster, consult the Rama docs on [setting up a cluster](https://redplanetlabs.com/docs/~/operating-rama.html#_setting_up_a_rama_cluster). There are also one-click deploys available [for AWS](https://github.com/redplanetlabs/rama-aws-deploy) and [for Azure](https://github.com/redplanetlabs/rama-azure-deploy).
