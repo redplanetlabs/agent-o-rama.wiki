@@ -1,10 +1,10 @@
 # Interfacing with LLMs
 
-Agent-o-rama integrates with LangChain4j for AI model interactions, automatically capturing traces and streaming model calls without requiring any special configuration.  It's important to understand that Agent-o-rama is fundamentally an orchestration tool where you write arbitrary code to integrate with any tools or services you need. So using LangChain4j is completely optional. You can use any LLM library or API client you prefer. If you choose not to use LangChain4j, you'll need to create your own wrappers to record nested operations for tracing and telemetry, but Agent-o-rama doesn't require any particular AI library or model provider.
+Agent-o-rama integrates with [LangChain4j](https://docs.langchain4j.dev/) for AI model interactions, automatically capturing traces and streaming model calls without requiring any special configuration.  It's important to understand that Agent-o-rama is fundamentally an orchestration tool where you write arbitrary code to integrate with any tools or services you need. So using LangChain4j is completely optional. You can use any LLM library or API client you prefer. If you choose not to use LangChain4j, you'll need to create your own wrappers to record nested operations for tracing and telemetry, but Agent-o-rama doesn't require any particular AI library or model provider.
 
 ## Automatic Tracing
 
-When you declare LangChain4j chat models as agent objects, Agent-o-rama automatically wraps them to capture detailed execution information. Every model call is recorded in the agent trace with timing information, token counts, request and response data, and metadata about the model used. This information appears in the UI trace view and contributes to time-series telemetry, giving you complete visibility into how your agents interact with AI models.
+When you declare LangChain4j chat models as [agent objects](Programming-agents#agent-objects), Agent-o-rama automatically wraps them to capture detailed execution information. Every model call is recorded in the agent trace with timing information, token counts, request and response data, and metadata about the model used. This information appears in the UI trace view and contributes to time-series telemetry, giving you complete visibility into how your agents interact with AI models.
 
 
 ## Streaming Model Wrapping
