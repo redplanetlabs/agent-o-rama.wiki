@@ -6,6 +6,57 @@ Agent-o-rama integrates with [LangChain4j](https://docs.langchain4j.dev/) for AI
 
 When you declare LangChain4j chat models as [agent objects](Programming-agents#agent-objects), Agent-o-rama automatically wraps them to capture detailed execution information. Every model call is recorded in the agent trace with timing information, token counts, request and response data, and metadata about the model used. This information appears in the UI trace view and contributes to time-series telemetry, giving you complete visibility into how your agents interact with AI models.
 
+## Example usage
+
+Here's a basic example of an agent interfacing with an LLM by just doing a single prompt. It declares the model as an agent object, retrieves it in the node, and then invokes it using LangChain4j's API:
+
+#### Java API
+
+```java
+public class AgentObjectsModule extends AgentModule {
+  @Override
+  protected void defineAgents(AgentTopology topology) {
+    topology.declareAgentObject("openai-api-key", System.getenv("OPENAI_API_KEY"));
+    topology.declareAgentObjectBuilder("openai-model", setup -> {
+      String apiKey = setup.getAgentObject("openai-api-key");
+      return OpenAiStreamingChatModel.builder()
+                                     .apiKey(apiKey)
+                                     .modelName("gpt-4o-mini")
+                                     .build();
+      });
+    topology.newAgent("AgentWithObjects")
+            .node("process", null, (AgentNode agentNode, String input) -> {
+              ChatModel model = agentNode.getAgentObject("openai-model");
+              String response = model.chat(input);
+              agentNode.result(response);
+            });
+  }
+}
+```
+
+#### Clojure API
+
+```clojure
+(aor/defagentmodule AgentObjectsModule
+  [topology]
+  (aor/declare-agent-object topology "openai-api-key" (System/getenv "OPENAI_API_KEY"))
+  (aor/declare-agent-object-builder
+   topology
+   "openai-model"
+   (fn [setup]
+     (-> (OpenAiStreamingChatModel/builder)
+         (.apiKey (aor/get-agent-object setup "openai-api-key"))
+         (.modelName "gpt-4o-mini")
+         .build)))
+  (-> (aor/new-agent topology "AgentWithObjects")
+      (aor/node
+       "process"
+       nil
+       (fn [agent-node input]
+         (let [model (aor/get-agent-object agent-node "openai-model")]
+           (aor/result! agent-node (lc4j/chat model input)))))))
+```
+
 
 ## Streaming Model Wrapping
 

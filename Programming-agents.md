@@ -685,7 +685,7 @@ public class AgentObjectsModule extends AgentModule {
        nil
        (fn [agent-node input]
          (let [model (aor/get-agent-object agent-node "openai-model")]
-           (aor/result! agent-node (aor/chat model input)))))))
+           (aor/result! agent-node (lc4j/basic-chat model input)))))))
 ```
 
 
