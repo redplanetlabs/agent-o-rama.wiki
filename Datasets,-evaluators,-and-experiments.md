@@ -18,6 +18,7 @@ This page explodes Agent-o-rama's features for evaluating agent performance syst
 - [Remote datasets](#remote-datasets)
 - [Evaluators](#evaluators)
 - [Experiments](#experiments)
+- [Comparative experiments](#comparative-experiments)
 
 ## Datasets
 
@@ -261,7 +262,7 @@ Regular evaluators assess an individual agent or node run. They receive three in
 
 #### Comparative Evaluators
 
-Comparative evaluators are used in comparative experiments. Sometimes its easier to say which response is better than to independently score each response individually. For example, consider these two responses to "How can I fall asleep faster at night?"
+Comparative evaluators are used in [comparative experiments](#comparative-experiments). Sometimes its easier to say which response is better than to independently score each response individually. For example, consider these two responses to "How can I fall asleep faster at night?"
 
 ```
 Response 1
@@ -520,3 +521,20 @@ The experiments listing page shows additional info:
 Along with the aggregated latency/token stats, each row shows an aggregation of each eval. So if you had an eval that scores "helpfulness" from 0 to 10, you'll see the average of all those scores in that row. If an eval scored as a boolean value, like a score named "concise?", you'll see the fraction of values that were true for that eval.
 
 Finally, the top of the listing automatically displays charts showing the trend across all he displayed experiments. You can control which experiments are displayed by using the search box, and the charts will automatically update.
+
+
+### Comparative experiments
+
+Comparative experiments evaluate two or more targets side-by-side on the same dataset examples, enabling you to compare different agents or nodes against each other. They're useful when it's easier to determine which output is better than to independently score each output against a fixed standard. You can view and create comparative experiments on the datasets page on the UI.
+
+Rather than having to establish what constitutes a "good" score in isolation, a comparative experiment can tell you directly whether the new version produces better outputs than the current one. This is valuable for subjective tasks like creative writing, where defining objective quality metrics is difficult, but judges can reliably say which version is better.
+
+The main differences between regular and comparative experiments are in how targets and evaluators are configured. For comparative experiments, you can specify any number of targets instead of just one. Each target can be an entire agent or a specific node within an agent, and you can mix and match as needed. You might compare three different agents, or the same agent with three different sets of metadata or parameter configurations. You could also compare a full agent against a specific node within another agent to understand how individual components perform.
+
+When configuring a comparative experiment, each target requires the same input argument templates as regular experiments, mapping the dataset example input to the target's function arguments. The experiment runs each example against all targets and collects all outputs before evaluation.
+
+Comparative experiments can only use comparative evaluators, not regular or summary evaluators. This restriction is because comparative evaluators are specifically designed to rank multiple outputs relative to each other. Regular evaluators score individual outputs independently, while summary evaluators analyze metrics across all examples, neither of which aligns with how comparative experiments work.
+
+Comparative evaluators return the same map of scores as other evaluator types, but with one important distinction: the "index" score receives special treatment in the UI. The index score indicates which output is the best, with 0 meaning the first output, 1 meaning the second output, and so on. In the comparative experiment results view, the winning output is highlighted with a green background, making it immediately clear which target performed best for each example. This visual highlighting makes it easy to scan through results and see patterns in which configurations or agents are winning across different types of inputs.
+
+If multiple evaluators are configured, each can return its own index score, and the UI allows you to select which evaluator's index to use for highlighting. This is useful when different evaluators might have different criteria for what makes an output "best"—perhaps one evaluator prioritizes accuracy while another prioritizes conciseness.
