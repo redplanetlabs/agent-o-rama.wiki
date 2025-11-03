@@ -127,7 +127,8 @@ cd /path/to/rama-root
   --jar /path/to/your-module.jar \
   --module com.rpl.agent.react.ReActModule \
   --tasks 4 \
-  --threads 2
+  --threads 2 \
+  --workers 1
 
 # Deploy the module (Clojure uberjar)
 ./rama deploy \
@@ -135,7 +136,8 @@ cd /path/to/rama-root
   --jar /path/to/your-module.jar \
   --module com.rpl.agent.react/ReActModule \
   --tasks 4 \
-  --threads 2
+  --threads 2 \
+  --workers 1
 ```
 
 ## Next Steps
