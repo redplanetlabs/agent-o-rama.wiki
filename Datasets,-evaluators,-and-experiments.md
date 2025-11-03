@@ -1,6 +1,6 @@
 # Datasets, Evaluators, and Experiments
 
-Building reliable AI agents requires systematic evaluation. Without proper testing, you can't know if your agent is actually improving or if changes are making things worse. Agent-o-rama's evaluation framework addresses the core challenges of AI agent development:
+Building reliable LLM agents requires systematic evaluation. Without proper testing, you can't know if your agent is actually improving or if changes are making things worse. Agent-o-rama's evaluation framework addresses the core challenges of LLM agent development:
 
 - **Subjective Assessment**: Manual testing is time-consuming and inconsistent
 - **Edge Case Discovery**: Real-world usage reveals unexpected behaviors
