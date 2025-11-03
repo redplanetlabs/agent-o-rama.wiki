@@ -15,6 +15,8 @@ The `examples/` directory in the Agent-o-rama repo contains `java/` and `clj/` s
 
 For both, the example will run an IPC cluster, launch the UI at `http://localhost:1974`, prompt you for a question, invoke the agent, and then print the result. The UI will remain open for viewing traces, performing more invokes, and other exploration until you press enter in the terminal.
 
+This agent takes in a single list of messages as an argument, so to invoke from the UI give input of the form `[["What is the 5th tallest mountain?"]]`.
+
 ### Java Example
 
 #### Prerequisites
@@ -139,6 +141,8 @@ cd /path/to/rama-root
   --threads 2 \
   --workers 1
 ```
+
+This agent takes in a single list of messages as an argument, so to invoke from the UI give input of the form `[["What is the 5th tallest mountain?"]]`.
 
 ## Next Steps
 
