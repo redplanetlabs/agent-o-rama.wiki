@@ -1,4 +1,4 @@
-# Agent-o-rama vs Embabel
+# Agent-o-rama vs [Embabel](https://github.com/embabel/embabel-agent)
 
 ## Similarities
 
