@@ -1,4 +1,4 @@
-# Agent-o-rama vs LangGraph / LangSmith
+# Agent-o-rama vs [LangGraph](https://www.langchain.com/langgraph) / [LangSmith](https://www.langchain.com/langsmith/observability)
 
 ## Similarities
 
