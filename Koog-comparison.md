@@ -1,4 +1,4 @@
-# Agent-o-rama vs Koog
+# Agent-o-rama vs [Koog](https://github.com/JetBrains/koog)
 
 ## Similarities
 
