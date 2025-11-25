@@ -1,4 +1,4 @@
-# Agent-o-rama vs LangChain4j
+# Agent-o-rama vs [LangChain4j](https://docs.langchain4j.dev/)
 
 ## Similarities
 
