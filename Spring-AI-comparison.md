@@ -1,4 +1,4 @@
-# Agent-o-rama vs Spring AI
+# Agent-o-rama vs [Spring AI](https://github.com/spring-projects/spring-ai)
 
 ## Similarities
 
