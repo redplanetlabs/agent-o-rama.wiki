@@ -1,4 +1,4 @@
-# Agent-o-rama vs LangGraph4j
+# Agent-o-rama vs [LangGraph4j](https://github.com/langgraph4j/langgraph4j)
 
 ## Similarities
 
