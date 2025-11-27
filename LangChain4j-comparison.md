@@ -25,7 +25,7 @@
 | Telemetry | Built-in time-series telemetry for agent performance, latency, token usage, model costs, online evaluation | No built-in telemetry |
 | Agent model | Explicit graphs of Java/Clojure functions with parallel node execution | Agent control-flow is ad hoc in code via AiServices + program logic |
 | Deployment | Runs on a Rama cluster (in-process, single-node, or distributed). Rama is the only dependency. Deploying/updating/scaling agents are one-line CLI commands. | Embeds in your application; all infra design (deployment, scaling, orchestration, monitoring) is your responsibility. |
-| Integration | Integrates with LangChain4j for model access adds a full platform on top. | Standalone; provides no equivalent observability, storage, evaluation, or orchestration layers. |
+| Integration | Integrates with LangChain4j for model access and adds a full platform on top. | Standalone; provides no equivalent observability, storage, evaluation, or orchestration layers. |
 
 ---
 
