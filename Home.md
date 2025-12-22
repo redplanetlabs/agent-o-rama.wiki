@@ -20,6 +20,6 @@ Agent-o-rama is a library for building scalable and stateful LLM agents in Java 
 ## Resources
 
 - **Mailing List**: [Rama mailing list](https://groups.google.com/u/1/g/rama-user)
-- **Community Chat**: [#rama channel on Clojurians Slack](https://clojurians.slack.com/)
+- **Community Chat**: [Discord server](https://discord.gg/xSRjMTvDSj)
 - **Examples**: Explore the [examples/](https://github.com/redplanetlabs/agent-o-rama/tree/master/examples) directory for lots of example agents
 - **Rama Documentation**: [redplanetlabs.com/docs](https://redplanetlabs.com/docs)
