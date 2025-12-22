@@ -1099,7 +1099,7 @@ public class RecursiveModule extends AgentModule {
 
 ### Cross-Module Agent Calls
 
-This example shows how one agent can call another agent in a different module. The agent from the other module is declared and given a local name with `declareClusterAgent`.
+This example shows how one agent can call another agent in a different module.
 
 #### Java API
 
@@ -1117,19 +1117,13 @@ public class GreeterModule extends AgentModule {
 
 // Module 2: Mirror agent that calls Greeter
 public class MirrorModule extends AgentModule {
-  private final String greeterModuleName;
-
-  public MirrorModule(String greeterModuleName) {
-    this.greeterModuleName = greeterModuleName;
-  }
+  private static final String GREETER_MODULE_NAME = new GreeterModule().getModuleName();
 
   @Override
   protected void defineAgents(AgentTopology topology) {
-    topology.declareClusterAgent("GreeterMirror", new GreeterModule().getModuleName(), "Greeter");
-
     topology.newAgent("MirrorAgent")
             .node("process", null, (AgentNode agentNode, String name) -> {
-                AgentClient greeterClient = agentNode.getAgentClient("GreeterMirror");
+                AgentClient greeterClient = agentNode.getMirrorAgentClient(GREETER_MODULE_NAME, "Greete");
                 String greeting = (String) greeterClient.invoke(name);
                 agentNode.result("Mirror says: " + greeting);
             });
@@ -1154,15 +1148,13 @@ public class MirrorModule extends AgentModule {
 ;; Module 2: Mirror agent that calls Greeter
 (aor/defagentmodule MirrorModule
  [topology]
- (aor/declare-cluster-agent topology "GreeterMirror" (get-module-name GreeterModule) "Greeter")
-
  (-> topology
      (aor/new-agent "MirrorAgent")
      (aor/node
       "process"
       nil
       (fn [agent-node name]
-        (let [greeter-client (aor/agent-client agent-node "GreeterMirror")
+        (let [greeter-client (aor/mirror-agent-client agent-node (get-module-name GreeterModule) "Greeter")
               greeting (aor/agent-invoke greeter-client name)]
           (aor/result! agent-node (str "Mirror says: " greeting)))))))
 ```
