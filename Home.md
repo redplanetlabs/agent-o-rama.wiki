@@ -11,6 +11,7 @@ Agent-o-rama is a library for building scalable and stateful LLM agents in Java 
 - **[Human-in-the-loop](Human‐in‐the‐loop)** - Human-in-the-loop patterns for agent interactions
 - **[Datasets, evaluators, and experiments](Datasets,-evaluators,-and-experiments)** - Evaluate performance of agents and nodes
 - **[Actions, online evaluation, and telemetry](Actions,-rules,-and-telemetry)** - Automate actions on production runs and view comprehensive analytics
+- **[Integrating with regular Rama modules](Integrating-with-regular-Rama-modules)** – How to add agents to regular Rama modules and use depots, PStates, and query topologies from agent nodes
 
 ## API docs
 
