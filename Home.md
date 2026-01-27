@@ -10,6 +10,7 @@ Agent-o-rama is a library for building scalable and stateful LLM agents in Java 
 - **[Streaming](Streaming)** - How to create and consume streams from agents
 - **[Human-in-the-loop](Human‐in‐the‐loop)** - Human-in-the-loop patterns for agent interactions
 - **[Datasets, evaluators, and experiments](Datasets,-evaluators,-and-experiments)** - Evaluate performance of agents and nodes
+- **[Human feedback](Human-feedback)** – Complement automated feedback with structured human feedback
 - **[Actions, online evaluation, and telemetry](Actions,-rules,-and-telemetry)** - Automate actions on production runs and view comprehensive analytics
 - **[Integrating with regular Rama modules](Integrating-with-regular-Rama-modules)** – How to add agents to regular Rama modules and use depots, PStates, and query topologies from agent nodes
 
@@ -22,5 +23,6 @@ Agent-o-rama is a library for building scalable and stateful LLM agents in Java 
 
 - **Mailing List**: [Rama mailing list](https://groups.google.com/u/1/g/rama-user)
 - **Community Chat**: [Discord server](https://discord.gg/xSRjMTvDSj)
+- **Chatbot**: [https://chat.redplanetlabs.com/](https://chat.redplanetlabs.com/)
 - **Examples**: Explore the [examples/](https://github.com/redplanetlabs/agent-o-rama/tree/master/examples) directory for lots of example agents
 - **Rama Documentation**: [redplanetlabs.com/docs](https://redplanetlabs.com/docs)
