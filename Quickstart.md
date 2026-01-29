@@ -152,6 +152,6 @@ Now that you have a module deployed you can play with it in the UI by invoking t
 
 - **Documentation**: Check out the comprehensive guides on the Agent-o-rama [wiki](https://github.com/redplanetlabs/agent-o-rama/wiki)
 - **Examples**: Explore the `examples/` directory for more patterns
-- **Community**: Join discussions on the [Rama mailing list](https://groups.google.com/u/1/g/rama-user) or #rama channel on [Clojurians](https://clojurians.slack.com/)
+- **Community**: Join discussions on [Discord](https://discord.gg/xSRjMTvDSj), the [Rama mailing list](https://groups.google.com/u/1/g/rama-user), or the #rama channel on [Clojurians](https://clojurians.slack.com/)
 
 Happy building with Agent-o-rama!
